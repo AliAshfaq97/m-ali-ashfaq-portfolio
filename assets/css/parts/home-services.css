@@ -1,0 +1,106 @@
+/* HOME SERVICES PREVIEW SECTION */
+        .home-extra-section {
+            margin-top: 50px;
+        }
+
+        .home-section-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            padding-bottom: 12px;
+        }
+
+        .home-section-heading h3 {
+            font-size: 22px;
+            color: var(--text-light);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .home-section-heading h3 i {
+            color: var(--accent-blue);
+        }
+
+        .home-section-heading a {
+            color: var(--accent-purple);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .home-section-heading a:hover {
+            color: var(--accent-blue);
+        }
+
+        /* Explore More Section Button Container at Home End */
+        .home-explore-bottom-container {
+            margin-top: 60px;
+            text-align: center;
+            background: linear-gradient(135deg, rgba(21, 16, 42, 0.8), rgba(99, 102, 241, 0.1));
+            border: 1px solid var(--card-border);
+            padding: 40px 20px;
+            border-radius: 20px;
+            box-shadow: var(--glow-shadow);
+        }
+
+        .home-explore-bottom-container h3 {
+            font-size: 22px;
+            margin-bottom: 10px;
+            color: var(--text-light);
+        }
+
+        .home-explore-bottom-container p {
+            color: var(--text-dim);
+            font-size: 13px;
+            margin-bottom: 25px;
+        }
+
+        .explore-buttons-wrapper {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .explore-trigger-btn {
+            background: linear-gradient(135deg, var(--accent-blue), var(--primary-glow));
+            color: #ffffff;
+            border: none;
+            padding: 14px 30px;
+            font-size: 15px;
+            font-weight: 600;
+            border-radius: 30px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 5px 20px rgba(56, 189, 248, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .reviews-trigger-btn {
+            background: linear-gradient(135deg, #f59e0b, #d97706);
+            color: #ffffff;
+            border: none;
+            padding: 14px 30px;
+            font-size: 15px;
+            font-weight: 600;
+            border-radius: 30px;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 5px 20px rgba(245, 158, 11, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .explore-trigger-btn:hover, .reviews-trigger-btn:hover {
+            transform: translateY(-3px);
+            opacity: 0.95;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+        }

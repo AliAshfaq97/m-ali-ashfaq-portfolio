@@ -1,0 +1,49 @@
+<section id="reviews-page" class="page-section">
+            <div class="reviews-back-bar">
+                <button class="back-home-btn" onclick="switchTab('home')">
+                    <i class="fa-solid fa-arrow-left"></i> Back to Home
+                </button>
+            </div>
+
+            <div class="section-title">
+                <h2>Client Feedback & Reviews</h2>
+                <p>Read what our clients say about our Shopify stores, Forex Gold signals & video editing.</p>
+            </div>
+
+            <div class="reviews-page-grid">
+                <!-- Left Side: Add Review Form Box -->
+                <div class="add-review-sticky-box">
+                    <h3 style="color: var(--star-gold); margin-bottom: 5px;"><i class="fa-solid fa-pen-to-square"></i> Share Your Review</h3>
+                    <p style="font-size: 13px; color: var(--text-dim); margin-bottom: 20px;">Apna experience share karein jo foran list mein add ho jaye ga!</p>
+
+                    <form class="contact-form" onsubmit="submitUserReview(event)" style="padding: 0; background: none; border: none; box-shadow: none;">
+                        <div class="form-group" style="text-align: left; margin-bottom: 15px;">
+                            <label>Your Name</label>
+                            <input type="text" id="reviewAuthorName" placeholder="e.g. Hamza Ali / Sana Tariq" required>
+                        </div>
+
+                        <div class="form-group" style="text-align: left; margin-bottom: 15px;">
+                            <label>Rate Your Experience</label>
+                            <div class="star-rating-select" id="starRatingSelect">
+                                <i class="fa-solid fa-star selected" data-value="1" onclick="setRating(1)"></i>
+                                <i class="fa-solid fa-star selected" data-value="2" onclick="setRating(2)"></i>
+                                <i class="fa-solid fa-star selected" data-value="3" onclick="setRating(3)"></i>
+                                <i class="fa-solid fa-star selected" data-value="4" onclick="setRating(4)"></i>
+                                <i class="fa-solid fa-star selected" data-value="5" onclick="setRating(5)"></i>
+                            </div>
+                            <input type="hidden" id="selectedRatingValue" value="5">
+                        </div>
+
+                        <div class="form-group" style="text-align: left; margin-bottom: 20px;">
+                            <label>Your Review Message</label>
+                            <textarea id="reviewTextContent" placeholder="Write about your experience with Forex signals, Shopify, or video editing..." style="height: 100px;" required></textarea>
+                        </div>
+
+                        <button type="submit" class="btn primary-btn" style="width: 100%; justify-content: center;"><i class="fa-solid fa-paper-plane"></i> Submit Review</button>
+                    </form>
+                </div>
+
+                <!-- Review cards are rendered from assets/js/review-data.js -->
+                <div class="all-reviews-scroll-area" id="reviewsListContainer"></div>
+            </div>
+        </section>

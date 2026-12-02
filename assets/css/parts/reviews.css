@@ -1,0 +1,104 @@
+/* DEDICATED REVIEWS FULL PAGE VIEW STYLING */
+        #reviews-page {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .reviews-back-bar {
+            margin-bottom: 25px;
+        }
+
+        .back-home-btn {
+            background: var(--bg-card);
+            border: 1px solid var(--card-border);
+            color: var(--accent-blue);
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.3s;
+        }
+
+        .back-home-btn:hover {
+            background: rgba(56, 189, 248, 0.1);
+            border-color: var(--accent-blue);
+        }
+
+        .reviews-page-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.3fr;
+            gap: 30px;
+            align-items: start;
+        }
+
+        .add-review-sticky-box {
+            background: var(--bg-card);
+            border: 1px solid var(--card-border);
+            padding: 25px;
+            border-radius: 20px;
+            box-shadow: var(--glow-shadow);
+            position: sticky;
+            top: 150px;
+        }
+
+        .all-reviews-scroll-area {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            max-height: 75vh;
+            overflow-y: auto;
+            padding-right: 8px;
+        }
+
+        .review-card-item {
+            background: var(--bg-card);
+            border: 1px solid var(--card-border);
+            border-radius: 14px;
+            padding: 18px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .review-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .reviewer-name {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-light);
+        }
+
+        .review-stars {
+            color: var(--star-gold);
+            font-size: 12px;
+        }
+
+        .review-card-text {
+            font-size: 13px;
+            color: var(--text-dim);
+            line-height: 1.6;
+        }
+
+        /* Interactive Star Rating Selector in Form */
+        .star-rating-select {
+            display: flex;
+            justify-content: flex-start;
+            gap: 8px;
+            font-size: 22px;
+            color: var(--text-dim);
+            cursor: pointer;
+            margin-bottom: 15px;
+        }
+
+        .star-rating-select i.selected, .star-rating-select i:hover, .star-rating-select i:hover ~ i {
+            color: var(--star-gold);
+        }

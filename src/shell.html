@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muhammad Ali Ashfaq | Portfolio</title>
+    <!-- Google Fonts & Font Awesome Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+    <!-- Header / Navbar -->
+    <header>
+        <nav class="navbar">
+            <div class="bismillah-text">
+                بِسْمِ ٱللَّٰهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ
+            </div>
+            <ul class="nav-links" id="navLinks">
+                <li><a class="nav-link active" onclick="switchTab('home')">Home</a></li>
+                <li><a class="nav-link" onclick="switchTab('about')">About</a></li>
+                <li><a class="nav-link" onclick="switchTab('services')">Services</a></li>
+                <li><a class="nav-link" onclick="switchTab('portfolio')">Portfolio</a></li>
+                <li><a class="nav-link" onclick="switchTab('contact')">Contact</a></li>
+                <li><a class="nav-link" onclick="switchTab('reviews-page')">Reviews</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- 1. HOME SECTION -->
+        <!-- SECTION:home -->
+
+        <!-- 2. ABOUT SECTION -->
+        <!-- SECTION:about -->
+
+        <!-- 3. SERVICES SECTION -->
+        <!-- SECTION:services -->
+
+        <!-- 4. PORTFOLIO SECTION -->
+        <!-- SECTION:portfolio -->
+
+        <!-- 5. CONTACT SECTION -->
+        <!-- SECTION:contact -->
+
+        <!-- 6. DEDICATED REVIEWS PAGE (22 Mix Reviews & Add Form) -->
+        <!-- SECTION:reviews-page -->
+    </main>
+
+    <!-- AI Assistant Floating Widget with Greeting Bubble -->
+    <div class="ai-chat-wrapper">
+        <div class="ai-greeting-bubble">
+            ✨ Hi there! I am your AI assistant. How may I assist you?
+        </div>
+        <div class="ai-chat-btn" onclick="toggleAIChat()" title="Chat with AI Assistant">
+            <i class="fa-solid fa-robot"></i>
+        </div>
+    </div>
+
+    <div class="ai-chat-container" id="aiChatContainer">
+        <div class="ai-chat-header">
+            <div class="ai-chat-title">
+                <div class="ai-avatar">AI</div>
+                <div>
+                    <h4>Ali's Assistant</h4>
+                    <span>● Online 24/7</span>
+                </div>
+            </div>
+            <button class="ai-close-btn" onclick="toggleAIChat()">&times;</button>
+        </div>
+
+        <div class="ai-chat-body" id="aiChatBody">
+            <div class="chat-message bot">
+                Hello! 👋 Main Muhammad Ali Ashfaq ka AI Assistant hoon. Aapko hamari kin services ke mutabiq information chahiye?
+                <div class="ai-quick-options">
+                    <span class="quick-chip" onclick="sendQuickQuery('Shopify Store')">🛍️ Shopify Store</span>
+                    <span class="quick-chip" onclick="sendQuickQuery('Video Editing')">🎬 Video Editing</span>
+                    <span class="quick-chip" onclick="sendQuickQuery('Forex Signals')">📈 Forex Signals</span>
+                    <span class="quick-chip" onclick="sendQuickQuery('Contact Number')">📞 Contact & Support</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="ai-chat-footer">
+            <input type="text" id="aiUserInput" placeholder="Yahan apna sawal likhein..." onkeypress="handleAIKeypress(event)">
+            <button onclick="sendUserMessage()"><i class="fa-solid fa-paper-plane"></i></button>
+        </div>
+    </div>
+
+    <!-- Phone Option Popup Modal -->
+    <div class="modal-overlay" id="phoneModal">
+        <div class="modal-box">
+            <span class="close-modal" onclick="closePhoneModal()">&times;</span>
+            <h3 id="modalNumberTitle">Choose Option</h3>
+            <p>What would you like to do with this number?</p>
+
+            <div class="modal-actions">
+                <a href="#" id="callOption" class="action-link call-btn">
+                    <i class="fa-solid fa-phone"></i> Call Directly
+                </a>
+                <a href="#" id="waCallOption" class="action-link wa-call-btn">
+                    <i class="fa-solid fa-phone-volume"></i> Call on WhatsApp
+                </a>
+                <a href="#" id="msgOption" class="action-link msg-btn">
+                    <i class="fa-solid fa-comment-dots"></i> Send SMS Message
+                </a>
+                <a href="#" id="waMsgOption" target="_blank" class="action-link wa-msg-btn">
+                    <i class="fa-brands fa-whatsapp"></i> Message on WhatsApp
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- EXPLORE MORE OPTIONS POPUP MODAL -->
+    <div class="modal-overlay" id="exploreModal">
+        <div class="modal-box">
+            <span class="close-modal" onclick="closeExploreModal()">&times;</span>
+            <h3 style="color: var(--accent-blue); margin-bottom: 8px;">Explore Sections</h3>
+            <p>Select any option below to view details instantly:</p>
+
+            <div class="modal-actions">
+                <div class="action-link explore-option-link" onclick="navigateToSection('home')">
+                    <i class="fa-solid fa-house"></i> Home Section
+                </div>
+                <div class="action-link explore-option-link" onclick="navigateToSection('about')">
+                    <i class="fa-solid fa-user"></i> About Me
+                </div>
+                <div class="action-link explore-option-link" onclick="navigateToSection('services')">
+                    <i class="fa-solid fa-layer-group"></i> My Services
+                </div>
+                <div class="action-link explore-option-link" onclick="navigateToSection('portfolio')">
+                    <i class="fa-solid fa-briefcase"></i> Portfolio Projects
+                </div>
+                <div class="action-link explore-option-link" onclick="navigateToSection('contact')">
+                    <i class="fa-solid fa-paper-plane"></i> Contact & Support
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Muhammad Ali Ashfaq. All Rights Reserved.</p>
+    </footer>
+
+    <!-- JavaScript Navigation & Reviews Logic -->
+    <script src="assets/js/review-data.js"></script>
+    <script src="assets/js/reviews.js"></script>
+    <script src="assets/js/script.js"></script>
+</body>
+</html>
