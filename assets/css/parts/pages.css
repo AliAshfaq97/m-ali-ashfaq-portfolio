@@ -102,6 +102,40 @@
         }
 
         /* PORTFOLIO SECTION */
+        .project-buttons {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+            margin-bottom: 32px;
+        }
+
+        .project-button {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            min-height: 84px;
+            padding: 18px;
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            background: linear-gradient(135deg, var(--bg-card), var(--bg-input));
+            box-shadow: var(--glow-shadow);
+            color: var(--text-light);
+            font-size: 16px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .project-button i {
+            color: var(--accent-blue);
+            font-size: 24px;
+        }
+
+        .project-button:disabled {
+            opacity: 1;
+            cursor: default;
+        }
+
         .portfolio-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
