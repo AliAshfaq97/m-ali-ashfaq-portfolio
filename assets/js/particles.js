@@ -16,7 +16,7 @@
         particles = Array.from({ length: Math.min(100, Math.floor(innerWidth * innerHeight / 13000)) }, () => ({
             x: Math.random() * innerWidth,
             y: Math.random() * innerHeight,
-            size: Math.random() * 1.5 + 0.8,
+            size: Math.random() * 1.5 + 0.9,
             vx: (Math.random() - 0.5) * 0.4,
             vy: (Math.random() - 0.5) * 0.4
         }));
@@ -54,7 +54,7 @@
             ctx.arc(particle.x, particle.y, particle.size, 0, Math.PI * 2);
             ctx.fillStyle = index % 4 === 0 ? '#a855f7' : '#38bdf8';
             ctx.shadowColor = ctx.fillStyle;
-            ctx.shadowBlur = 12;
+            ctx.shadowBlur = 14;
             ctx.fill();
             ctx.shadowBlur = 0;
 
@@ -62,10 +62,10 @@
                 const dx = particle.x - particles[next].x;
                 const dy = particle.y - particles[next].y;
                 const distance = Math.hypot(dx, dy);
-                if (distance >= 140) continue;
+                if (distance >= 150) continue;
                 ctx.beginPath();
-                ctx.strokeStyle = `rgba(99, 102, 241, ${(1 - distance / 140) * 0.35})`;
-                ctx.lineWidth = 0.7;
+                ctx.strokeStyle = `rgba(56, 189, 248, ${(1 - distance / 150) * 0.45})`;
+                ctx.lineWidth = 0.8;
                 ctx.moveTo(particle.x, particle.y);
                 ctx.lineTo(particles[next].x, particles[next].y);
                 ctx.stroke();
