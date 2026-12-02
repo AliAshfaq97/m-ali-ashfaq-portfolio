@@ -1,33 +1,67 @@
 /* HERO / HOME SECTION */
         #home {
-            padding: 60px 7.5% 90px;
+            position: relative;
+            padding-top: 72px;
+        }
+
+        .home-brand {
+            position: absolute;
+            top: -4px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            gap: 18px;
+            white-space: nowrap;
+            font-size: clamp(25px, 3.2vw, 50px);
+            font-weight: 800;
+            line-height: 1.15;
+            letter-spacing: 0.03em;
+            background: linear-gradient(95deg, #e8faff, #53d4ff 32%, #b06bff 70%, #f4eaff);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.8))
+                    drop-shadow(0 0 22px rgba(168, 85, 247, 0.65));
+        }
+
+        .home-brand::before,
+        .home-brand::after {
+            content: '';
+            width: clamp(18px, 3vw, 48px);
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
+            box-shadow: 0 0 12px var(--accent-purple);
+        }
+
+        .brand-mobile-break {
+            display: none;
         }
 
         .hero {
-            width: 100%;
-            max-width: 1300px;
-            min-height: calc(100vh - 180px);
-            margin: 0 auto 70px;
             display: flex;
-            align-items: flex-start;
-            justify-content: flex-start;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            margin-bottom: 60px;
         }
 
         .hero-content {
-            max-width: 850px;
+            max-width: 600px;
         }
 
         .status-badge {
             display: inline-flex;
             align-items: center;
             gap: 8px;
-            background: rgba(56, 189, 248, 0.08);
-            border: 1px solid var(--accent-blue);
-            padding: 10px 18px;
-            border-radius: 30px;
-            font-size: 13px;
+            background: rgba(56, 189, 248, 0.1);
+            border: 1px solid rgba(56, 189, 248, 0.3);
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 12px;
             color: var(--accent-blue);
-            margin-bottom: 30px;
+            margin-bottom: 15px;
         }
 
         .status-dot {
@@ -39,49 +73,27 @@
         }
 
         .hero-content h1 {
-            font-size: clamp(50px, 6vw, 85px);
-            line-height: 1.1;
-            font-weight: 800;
-            margin-bottom: 20px;
-            color: var(--text-light);
-        }
-
-        .hero-content h1 span {
-            background: linear-gradient(90deg, var(--accent-blue), var(--primary-glow), var(--accent-purple));
+            font-size: 48px;
+            line-height: 1.15;
+            font-weight: 700;
+            margin-bottom: 12px;
+            background: linear-gradient(135deg, #ffffff 40%, var(--accent-blue));
             -webkit-background-clip: text;
-            background-clip: text;
             -webkit-text-fill-color: transparent;
         }
 
         .role {
-            font-size: 19px;
+            font-size: 18px;
             color: var(--accent-purple);
-            margin-bottom: 12px;
+            margin-bottom: 18px;
             font-weight: 600;
         }
 
         .description {
             color: var(--text-dim);
-            font-size: 17px;
-            max-width: 700px;
-            margin-bottom: 32px;
-            line-height: 1.75;
-        }
-
-        .details-description {
-            color: var(--text-dim);
-            font-size: 15px;
+            font-size: 14px;
+            margin-bottom: 25px;
             line-height: 1.7;
-            margin-bottom: 28px;
-        }
-
-        .home-details {
-            display: grid;
-            grid-template-columns: minmax(0, 1fr) 330px;
-            align-items: start;
-            gap: 50px;
-            max-width: 1300px;
-            margin: 0 auto 80px;
         }
 
         .hero-stats {
@@ -154,8 +166,7 @@
 
         .hero-btns {
             display: flex;
-            flex-wrap: wrap;
-            gap: 18px;
+            gap: 15px;
         }
 
         /* Profile Card Side */

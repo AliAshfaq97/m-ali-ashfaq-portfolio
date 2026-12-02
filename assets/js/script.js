@@ -18,6 +18,23 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
+        // Screen size ke mutabiq mobile ya desktop ki image ko handle karna
+        function handleScreenLayout() {
+            const mobileImg = document.querySelector('.mobile-direct-img');
+            const desktopImg = document.querySelector('.desktop-img-side');
+
+            if (window.innerWidth <= 900) {
+                if(mobileImg) mobileImg.style.display = 'flex';
+                if(desktopImg) desktopImg.style.display = 'none';
+            } else {
+                if(mobileImg) mobileImg.style.display = 'none';
+                if(desktopImg) desktopImg.style.display = 'flex';
+            }
+        }
+
+        window.addEventListener('resize', handleScreenLayout);
+        window.addEventListener('load', handleScreenLayout);
+
         // Explore More Modal Handlers
         function openExploreModal() {
             document.getElementById('exploreModal').classList.add('active');
