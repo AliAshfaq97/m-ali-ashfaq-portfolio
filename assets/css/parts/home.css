@@ -1,4 +1,36 @@
 /* HERO / HOME SECTION */
+        #home {
+            position: relative;
+        }
+
+        .home-brand {
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            white-space: nowrap;
+            font-size: clamp(18px, 2vw, 28px);
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            background: linear-gradient(90deg, #38bdf8, #a855f7, #ffffff);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            filter: drop-shadow(0 0 10px rgba(99, 102, 241, 0.45));
+        }
+
+        .home-brand::before,
+        .home-brand::after {
+            content: '';
+            width: 28px;
+            height: 1px;
+            background: var(--accent-purple);
+            box-shadow: 0 0 10px var(--accent-purple);
+        }
+
         .hero {
             display: flex;
             align-items: center;
