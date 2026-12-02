@@ -81,3 +81,26 @@
                 white-space: nowrap;
             }
         }
+
+        @media (max-width: 600px) {
+            #home {
+                padding-top: 108px;
+            }
+
+            .home-brand {
+                display: block;
+                width: 90%;
+                white-space: normal;
+                text-align: center;
+                font-size: clamp(28px, 7vw, 34px);
+            }
+
+            .home-brand::before,
+            .home-brand::after {
+                display: none;
+            }
+
+            .brand-mobile-break {
+                display: block;
+            }
+        }

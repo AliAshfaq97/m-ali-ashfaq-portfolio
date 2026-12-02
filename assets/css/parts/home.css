@@ -1,34 +1,42 @@
 /* HERO / HOME SECTION */
         #home {
             position: relative;
+            padding-top: 72px;
         }
 
         .home-brand {
             position: absolute;
-            top: 0;
+            top: -4px;
             left: 50%;
             transform: translateX(-50%);
             display: flex;
             align-items: center;
-            gap: 14px;
+            gap: 18px;
             white-space: nowrap;
-            font-size: clamp(18px, 2vw, 28px);
-            font-weight: 700;
-            letter-spacing: 0.06em;
-            background: linear-gradient(90deg, #38bdf8, #a855f7, #ffffff);
+            font-size: clamp(25px, 3.2vw, 50px);
+            font-weight: 800;
+            line-height: 1.15;
+            letter-spacing: 0.03em;
+            background: linear-gradient(95deg, #e8faff, #53d4ff 32%, #b06bff 70%, #f4eaff);
             background-clip: text;
             -webkit-background-clip: text;
             color: transparent;
-            filter: drop-shadow(0 0 10px rgba(99, 102, 241, 0.45));
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 8px rgba(56, 189, 248, 0.8))
+                    drop-shadow(0 0 22px rgba(168, 85, 247, 0.65));
         }
 
         .home-brand::before,
         .home-brand::after {
             content: '';
-            width: 28px;
-            height: 1px;
-            background: var(--accent-purple);
-            box-shadow: 0 0 10px var(--accent-purple);
+            width: clamp(18px, 3vw, 48px);
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent-blue), var(--accent-purple));
+            box-shadow: 0 0 12px var(--accent-purple);
+        }
+
+        .brand-mobile-break {
+            display: none;
         }
 
         .hero {
