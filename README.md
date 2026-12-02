@@ -10,6 +10,7 @@ Open `index.html` in a browser to view the site.
 - `assets/js/review-data.js` — review names, ratings, and text
 - `assets/js/reviews.js` — review rendering and form
 - `assets/js/script.js` — navigation, chat, and modals
+- `assets/js/particles.js` — interactive background particles
 - `assets/images/` — local images
 - `index.html` — generated static page
 
