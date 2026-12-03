@@ -111,6 +111,28 @@
             background: rgba(56, 189, 248, 0.1);
         }
 
+        .theme-toggle {
+            position: fixed;
+            top: 12px;
+            right: 16px;
+            z-index: 1200;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 12px;
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            background: var(--bg-card);
+            color: var(--text-light);
+            box-shadow: var(--glow-shadow);
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .theme-icon { color: var(--accent-blue); font-size: 17px; line-height: 1; }
+        .theme-toggle:hover, .theme-toggle:focus-visible { border-color: var(--accent-blue); }
+
         /* Main Page Container & Section Routing */
         main {
             margin-top: 130px;

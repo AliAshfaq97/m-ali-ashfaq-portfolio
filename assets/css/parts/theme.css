@@ -1,0 +1,93 @@
+:root[data-theme="light"] {
+    color-scheme: light;
+    --bg-dark: #f5f7ff;
+    --bg-card: #ffffff;
+    --bg-input: #edf1ff;
+    --primary-glow: #4f46e5;
+    --accent-purple: #7e22ce;
+    --accent-blue: #0369a1;
+    --whatsapp-green: #15803d;
+    --star-gold: #a16207;
+    --text-light: #17152e;
+    --text-dim: #475569;
+    --card-border: rgba(79, 70, 229, 0.2);
+    --glow-shadow: 0 8px 28px rgba(79, 70, 229, 0.09);
+}
+
+:root[data-theme="light"] .navbar {
+    background: rgba(245, 247, 255, 0.95);
+    border-bottom-color: var(--card-border);
+}
+
+:root[data-theme="light"] .background-glow {
+    opacity: 0.5;
+}
+
+:root[data-theme="light"] #particles {
+    opacity: 0.28;
+}
+
+:root[data-theme="light"] .home-brand {
+    background-image: linear-gradient(95deg, #075985, #2563eb 40%, #7e22ce 75%, #9333ea);
+    filter: drop-shadow(0 2px 8px rgba(79, 70, 229, 0.2));
+}
+
+:root[data-theme="light"] .hero-content h1 {
+    background-image: linear-gradient(135deg, #17152e 40%, #0369a1);
+}
+
+:root[data-theme="light"] .hero-stats,
+:root[data-theme="light"] .skill-card,
+:root[data-theme="light"] .contact-item {
+    background: var(--bg-card);
+    border-color: var(--card-border);
+}
+
+:root[data-theme="light"] .home-section-heading {
+    border-bottom-color: var(--card-border);
+}
+
+:root[data-theme="light"] .home-explore-bottom-container {
+    background: linear-gradient(135deg, #ffffff, #eef1ff);
+}
+
+:root[data-theme="light"] .form-group input,
+:root[data-theme="light"] .form-group textarea,
+:root[data-theme="light"] .ai-chat-footer input {
+    color: var(--text-light);
+    border-color: var(--card-border);
+}
+
+:root[data-theme="light"] .primary-btn,
+:root[data-theme="light"] .explore-trigger-btn,
+:root[data-theme="light"] .ai-chat-btn,
+:root[data-theme="light"] .ai-chat-footer button,
+:root[data-theme="light"] .chat-message.user {
+    color: #ffffff;
+}
+
+:root[data-theme="light"] .ai-chat-header {
+    background: linear-gradient(135deg, #edf1ff, #ffffff);
+}
+
+:root[data-theme="light"] .ai-chat-body {
+    background: #f6f8ff;
+}
+
+:root[data-theme="light"] .chat-message.bot {
+    border-color: var(--card-border);
+}
+
+:root[data-theme="light"] .ai-greeting-bubble,
+:root[data-theme="light"] .ai-chat-container {
+    box-shadow: var(--glow-shadow);
+}
+
+:root[data-theme="light"] .modal-overlay {
+    background: rgba(23, 21, 46, 0.55);
+}
+
+:root[data-theme="light"] footer {
+    background: rgba(245, 247, 255, 0.95);
+    border-top-color: var(--card-border);
+}
