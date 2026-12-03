@@ -188,7 +188,6 @@
             box-shadow: var(--glow-shadow);
             overflow: hidden;
             position: relative;
-            transition: border-color 0.2s, box-shadow 0.2s;
         }
 
         .img-container img {
@@ -200,25 +199,94 @@
 
         .profile-image-bw { filter: grayscale(1); }
 
-        .img-container .profile-image-color {
+        .img-container .profile-image-light {
             position: absolute;
             inset: 0;
             pointer-events: none;
             opacity: 0;
-            -webkit-mask-image: radial-gradient(circle 105px at var(--pointer-x, 50%) var(--pointer-y, 50%), #000 28%, transparent 100%);
-            mask-image: radial-gradient(circle 105px at var(--pointer-x, 50%) var(--pointer-y, 50%), #000 28%, transparent 100%);
-            transition: opacity 0.2s;
+            filter: grayscale(1) brightness(1.48) contrast(1.06);
+            clip-path: polygon(50% 8%, 5% 100%, 95% 100%);
+            -webkit-mask-image: linear-gradient(to bottom, #000 20%, rgba(0, 0, 0, .8) 68%, transparent 100%);
+            mask-image: linear-gradient(to bottom, #000 20%, rgba(0, 0, 0, .8) 68%, transparent 100%);
+            transition: opacity .3s;
         }
 
-        .img-container.is-lit {
-            border-color: var(--accent-blue);
-            box-shadow: 0 0 28px rgba(56, 189, 248, 0.48);
+        .light-beam {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0;
+            background: linear-gradient(to bottom, rgba(255, 235, 155, .26) 8%, rgba(255, 228, 134, .1) 58%, transparent 100%);
+            clip-path: polygon(50% 8%, 5% 100%, 95% 100%);
+            transition: opacity .3s;
         }
 
-        .img-container.is-lit .profile-image-color { opacity: 1; }
+        .img-container.is-lit .profile-image-light,
+        .img-container.is-lit .light-beam { opacity: 1; }
+
+        .photo-bulb {
+            position: absolute;
+            top: 8px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 2;
+            width: 36px;
+            height: 36px;
+            display: grid;
+            place-items: center;
+            border-radius: 50%;
+            background: rgba(13, 10, 26, .72);
+            color: #cbd5e1;
+            transition: color .3s, box-shadow .3s;
+        }
+
+        .photo-bulb svg { width: 24px; height: 24px; }
+        .img-container.is-lit .photo-bulb { color: #ffe38a; box-shadow: 0 0 20px 6px rgba(255, 218, 105, .7); }
+
+        .photo-pull {
+            position: absolute;
+            top: 0;
+            left: calc(50% + 34px);
+            z-index: 3;
+            width: 38px;
+            height: 95px;
+            border: 0;
+            background: transparent;
+            cursor: grab;
+            touch-action: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        .photo-pull:active { cursor: grabbing; }
+        .photo-pull:focus-visible { outline: 2px solid #ffe38a; outline-offset: -3px; }
+        .pull-cord {
+            position: absolute;
+            top: 0;
+            left: 18px;
+            width: 2px;
+            height: calc(50px + var(--pull-distance, 0px));
+            background: #f8e4ad;
+            box-shadow: 0 0 5px rgba(0, 0, 0, .65);
+        }
+
+        .pull-handle {
+            position: absolute;
+            top: calc(47px + var(--pull-distance, 0px));
+            left: 12px;
+            width: 14px;
+            height: 21px;
+            border: 2px solid #f8e4ad;
+            border-radius: 8px;
+            background: #493a35;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, .5);
+        }
+
+        .photo-pull:not(.dragging) .pull-cord,
+        .photo-pull:not(.dragging) .pull-handle { transition: top .25s, height .25s; }
 
         @media (prefers-reduced-motion: reduce) {
-            .img-container, .img-container .profile-image-color { transition: none; }
+            .img-container .profile-image-light, .light-beam, .photo-bulb,
+            .pull-cord, .pull-handle { transition: none !important; }
         }
 
         .contact-widget {
