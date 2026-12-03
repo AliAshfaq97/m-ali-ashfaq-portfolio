@@ -196,18 +196,17 @@
             height: 100%;
             object-fit: cover;
             object-position: top center;
-            transition: filter 0.2s;
         }
 
-        .img-container::after {
-            content: '';
+        .profile-image-bw { filter: grayscale(1); }
+
+        .img-container .profile-image-color {
             position: absolute;
             inset: 0;
             pointer-events: none;
             opacity: 0;
-            background: radial-gradient(circle 135px at var(--pointer-x, 50%) var(--pointer-y, 50%),
-                rgba(255, 255, 255, 0.42), rgba(56, 189, 248, 0.22) 45%, transparent 80%);
-            mix-blend-mode: screen;
+            -webkit-mask-image: radial-gradient(circle 105px at var(--pointer-x, 50%) var(--pointer-y, 50%), #000 28%, transparent 100%);
+            mask-image: radial-gradient(circle 105px at var(--pointer-x, 50%) var(--pointer-y, 50%), #000 28%, transparent 100%);
             transition: opacity 0.2s;
         }
 
@@ -216,11 +215,10 @@
             box-shadow: 0 0 28px rgba(56, 189, 248, 0.48);
         }
 
-        .img-container.is-lit img { filter: brightness(1.09) contrast(1.04); }
-        .img-container.is-lit::after { opacity: 1; }
+        .img-container.is-lit .profile-image-color { opacity: 1; }
 
         @media (prefers-reduced-motion: reduce) {
-            .img-container, .img-container img, .img-container::after { transition: none; }
+            .img-container, .img-container .profile-image-color { transition: none; }
         }
 
         .contact-widget {

@@ -2,12 +2,17 @@
     if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
 
     document.querySelectorAll('.img-container').forEach(frame => {
-        frame.addEventListener('pointerenter', () => frame.classList.add('is-lit'));
-        frame.addEventListener('pointermove', event => {
+        function revealAt(event) {
             const bounds = frame.getBoundingClientRect();
             frame.style.setProperty('--pointer-x', `${event.clientX - bounds.left}px`);
             frame.style.setProperty('--pointer-y', `${event.clientY - bounds.top}px`);
+        }
+
+        frame.addEventListener('pointerenter', event => {
+            revealAt(event);
+            frame.classList.add('is-lit');
         });
+        frame.addEventListener('pointermove', revealAt);
         frame.addEventListener('pointerleave', () => {
             frame.classList.remove('is-lit');
             frame.style.removeProperty('--pointer-x');
