@@ -225,12 +225,12 @@
 
         .photo-bulb {
             position: absolute;
-            top: -13px;
+            top: -9px;
             left: 50%;
             transform: translateX(-50%);
             z-index: 2;
-            width: 50px;
-            height: 69px;
+            width: 40px;
+            height: 55px;
             color: #a8a2b3;
             filter: drop-shadow(0 2px 5px rgba(0, 0, 0, .75));
             transition: color .3s, filter .3s;
