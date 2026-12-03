@@ -204,9 +204,9 @@
             inset: 0;
             pointer-events: none;
             opacity: 0;
-            clip-path: polygon(50% 18%, 4% 100%, 96% 100%);
-            -webkit-mask-image: linear-gradient(to bottom, transparent 16%, #000 27%, #000 100%);
-            mask-image: linear-gradient(to bottom, transparent 16%, #000 27%, #000 100%);
+            clip-path: polygon(50% 13%, 4% 100%, 96% 100%);
+            -webkit-mask-image: linear-gradient(to bottom, transparent 12%, #000 24%, #000 100%);
+            mask-image: linear-gradient(to bottom, transparent 12%, #000 24%, #000 100%);
             transition: opacity .3s;
         }
 
@@ -215,8 +215,8 @@
             inset: 0;
             pointer-events: none;
             opacity: 0;
-            background: linear-gradient(to bottom, transparent 15%, rgba(255, 232, 153, .14) 25%, rgba(255, 232, 153, .04) 55%, transparent 100%);
-            clip-path: polygon(50% 18%, 4% 100%, 96% 100%);
+            background: linear-gradient(to bottom, transparent 12%, rgba(255, 232, 153, .14) 24%, rgba(255, 232, 153, .04) 55%, transparent 100%);
+            clip-path: polygon(50% 13%, 4% 100%, 96% 100%);
             transition: opacity .3s;
         }
 
@@ -225,12 +225,12 @@
 
         .photo-bulb {
             position: absolute;
-            top: -3px;
+            top: -13px;
             left: 50%;
             transform: translateX(-50%);
             z-index: 2;
-            width: 64px;
-            height: 88px;
+            width: 50px;
+            height: 69px;
             color: #a8a2b3;
             filter: drop-shadow(0 2px 5px rgba(0, 0, 0, .75));
             transition: color .3s, filter .3s;
