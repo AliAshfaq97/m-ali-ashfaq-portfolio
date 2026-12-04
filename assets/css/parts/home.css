@@ -204,7 +204,7 @@
             inset: 0;
             pointer-events: none;
             opacity: 0;
-            clip-path: polygon(50% 9%, 4% 100%, 96% 100%);
+            clip-path: polygon(50% 8%, -12% 100%, 112% 100%);
             -webkit-mask-image: linear-gradient(to bottom, transparent 8%, #000 21%, #000 100%);
             mask-image: linear-gradient(to bottom, transparent 8%, #000 21%, #000 100%);
             transition: opacity .3s;
@@ -216,21 +216,35 @@
             pointer-events: none;
             opacity: 0;
             background: linear-gradient(to bottom, transparent 8%, rgba(255, 232, 153, .14) 21%, rgba(255, 232, 153, .04) 55%, transparent 100%);
-            clip-path: polygon(50% 9%, 4% 100%, 96% 100%);
+            clip-path: polygon(50% 8%, -12% 100%, 112% 100%);
             transition: opacity .3s;
         }
 
+        .beam-edges {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            opacity: 0;
+            filter: drop-shadow(0 0 4px #38bdf8) drop-shadow(0 0 8px #a855f7);
+            transition: opacity .3s;
+        }
+
+        .beam-edges path { fill: none; stroke-width: 2; stroke-linecap: round; }
+
         .img-container.is-lit .profile-image-light,
-        .img-container.is-lit .light-beam { opacity: 1; }
+        .img-container.is-lit .light-beam,
+        .img-container.is-lit .beam-edges { opacity: 1; }
 
         .photo-bulb {
             position: absolute;
-            top: -13px;
+            top: -12px;
             left: 50%;
             transform: translateX(-50%);
             z-index: 2;
-            width: 32px;
-            height: 44px;
+            width: 26px;
+            height: 36px;
             color: #a8a2b3;
             filter: drop-shadow(0 2px 5px rgba(0, 0, 0, .75));
             transition: color .3s, filter .3s;
@@ -305,7 +319,7 @@
 
         @media (prefers-reduced-motion: reduce) {
             .photo-pull { animation: none; }
-            .img-container .profile-image-light, .light-beam, .photo-bulb,
+            .img-container .profile-image-light, .light-beam, .beam-edges, .photo-bulb,
             .pull-cord, .pull-handle { transition: none !important; }
         }
 
