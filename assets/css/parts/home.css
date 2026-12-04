@@ -188,6 +188,7 @@
             box-shadow: var(--glow-shadow);
             overflow: hidden;
             position: relative;
+            transition: border-color .2s, box-shadow .2s;
         }
 
         .img-container img {
@@ -197,130 +198,37 @@
             object-position: top center;
         }
 
-        .profile-image-bw { filter: grayscale(1); }
-
-        .img-container .profile-image-light {
+        .img-container .profile-image-glow {
             position: absolute;
             inset: 0;
             pointer-events: none;
             opacity: 0;
-            clip-path: polygon(50% 8%, -12% 100%, 112% 100%);
-            -webkit-mask-image: linear-gradient(to bottom, transparent 8%, #000 21%, #000 100%);
-            mask-image: linear-gradient(to bottom, transparent 8%, #000 21%, #000 100%);
-            transition: opacity .3s;
+            filter: brightness(1.4) contrast(1.06);
+            -webkit-mask-image: radial-gradient(circle 125px at var(--pointer-x, 50%) var(--pointer-y, 50%), #000 12%, rgba(0, 0, 0, .85) 42%, transparent 100%);
+            mask-image: radial-gradient(circle 125px at var(--pointer-x, 50%) var(--pointer-y, 50%), #000 12%, rgba(0, 0, 0, .85) 42%, transparent 100%);
+            transition: opacity .2s;
         }
 
-        .light-beam {
-            position: absolute;
-            inset: 0;
-            pointer-events: none;
-            opacity: 0;
-            background: linear-gradient(to bottom, transparent 8%, rgba(255, 232, 153, .14) 21%, rgba(255, 232, 153, .04) 55%, transparent 100%);
-            clip-path: polygon(50% 8%, -12% 100%, 112% 100%);
-            transition: opacity .3s;
-        }
-
-        .beam-edges {
-            position: absolute;
-            inset: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            opacity: 0;
-            filter: drop-shadow(0 0 4px #38bdf8) drop-shadow(0 0 8px #a855f7);
-            transition: opacity .3s;
-        }
-
-        .beam-edges path { fill: none; stroke-width: 2; stroke-linecap: round; }
-
-        .img-container.is-lit .profile-image-light,
-        .img-container.is-lit .light-beam,
-        .img-container.is-lit .beam-edges { opacity: 1; }
-
-        .photo-bulb {
-            position: absolute;
-            top: -12px;
-            left: 50%;
-            transform: translateX(-50%);
-            z-index: 2;
-            width: 26px;
-            height: 36px;
-            color: #a8a2b3;
-            filter: drop-shadow(0 2px 5px rgba(0, 0, 0, .75));
-            transition: color .3s, filter .3s;
-        }
-
-        .photo-bulb svg { display: block; width: 100%; height: 100%; }
-        .img-container.is-lit .photo-bulb { color: #ffe9a3; filter: drop-shadow(0 0 13px rgba(255, 218, 105, .95)); }
-
-        .photo-pull {
-            position: absolute;
-            top: 0;
-            right: 8px;
-            z-index: 3;
-            width: 42px;
-            height: 112px;
-            border: 0;
-            background: transparent;
-            cursor: grab;
-            touch-action: none;
-            -webkit-tap-highlight-color: transparent;
-            transform-origin: top center;
-            animation: ropeWiggle 1.8s ease-in-out infinite;
-        }
-
-        .photo-pull.dragging { animation: none; }
-        .photo-pull:active { cursor: grabbing; }
-        .photo-pull:focus-visible { outline: 2px solid #ffe38a; outline-offset: -3px; }
-
-        @keyframes ropeWiggle {
-            0%, 100% { transform: rotate(-2deg); }
-            50% { transform: rotate(2deg); }
-        }
-        .pull-cord {
-            position: absolute;
-            top: 0;
-            left: 16px;
-            width: 10px;
-            height: calc(69px + var(--pull-distance, 0px));
-            border-radius: 5px;
-            background:
-                linear-gradient(90deg, rgba(74, 52, 34, .45), transparent 35%, rgba(255, 248, 225, .5) 60%, rgba(77, 53, 33, .4)),
-                repeating-linear-gradient(135deg, #b79b76 0 3px, #e7d6b6 3px 6px, #907455 6px 8px, #d1b78f 8px 11px);
-            box-shadow: 1px 2px 5px rgba(0, 0, 0, .75), inset 0 0 2px #72583e;
-        }
-
-        .pull-handle {
-            position: absolute;
-            top: calc(65px + var(--pull-distance, 0px));
-            left: 9px;
-            width: 24px;
-            height: 23px;
-            border: 2px solid #b99b72;
-            border-radius: 46% 46% 55% 55%;
-            background: repeating-linear-gradient(135deg, #e7d6b6 0 4px, #a98a63 4px 7px, #d4bc96 7px 10px);
-            box-shadow: 0 3px 8px rgba(0, 0, 0, .7), inset 2px 1px 3px rgba(255, 248, 222, .55);
-        }
-
-        .pull-handle::before {
+        .img-container::after {
             content: '';
             position: absolute;
-            top: -5px;
-            left: 3px;
-            width: 14px;
-            height: 8px;
-            border-radius: 50%;
-            background: #d8c09b;
-            box-shadow: inset 0 -2px 2px #967757;
+            inset: 0;
+            pointer-events: none;
+            opacity: 0;
+            background: radial-gradient(circle 125px at var(--pointer-x, 50%) var(--pointer-y, 50%), rgba(255, 255, 255, .16), rgba(56, 189, 248, .08) 55%, transparent 100%);
+            transition: opacity .2s;
         }
 
-        .photo-pull:not(.dragging) .pull-cord,
-        .photo-pull:not(.dragging) .pull-handle { transition: top .25s, height .25s; }
+        .img-container.is-lit {
+            border-color: var(--accent-blue);
+            box-shadow: 0 0 28px rgba(56, 189, 248, .48);
+        }
+
+        .img-container.is-lit .profile-image-glow,
+        .img-container.is-lit::after { opacity: 1; }
 
         @media (prefers-reduced-motion: reduce) {
-            .photo-pull { animation: none; }
-            .img-container .profile-image-light, .light-beam, .beam-edges, .photo-bulb,
-            .pull-cord, .pull-handle { transition: none !important; }
+            .img-container .profile-image-glow, .img-container::after { transition: none; }
         }
 
         .contact-widget {
