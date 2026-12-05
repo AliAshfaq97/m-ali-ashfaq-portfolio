@@ -205,19 +205,8 @@
             inset: 0;
             pointer-events: none;
             opacity: 0;
-            filter: grayscale(1) brightness(1.5) contrast(1.05);
-            -webkit-mask-image: radial-gradient(circle 125px at var(--pointer-x, 50%) var(--pointer-y, 50%), #000 12%, rgba(0, 0, 0, .85) 42%, transparent 100%);
-            mask-image: radial-gradient(circle 125px at var(--pointer-x, 50%) var(--pointer-y, 50%), #000 12%, rgba(0, 0, 0, .85) 42%, transparent 100%);
-            transition: opacity .2s;
-        }
-
-        .img-container::after {
-            content: '';
-            position: absolute;
-            inset: 0;
-            pointer-events: none;
-            opacity: 0;
-            background: radial-gradient(circle 125px at var(--pointer-x, 50%) var(--pointer-y, 50%), rgba(255, 255, 255, .12), rgba(255, 255, 255, .04) 55%, transparent 100%);
+            -webkit-mask-image: radial-gradient(circle 135px at var(--pointer-x, 50%) var(--pointer-y, 50%), #000 35%, rgba(0, 0, 0, .85) 65%, transparent 100%);
+            mask-image: radial-gradient(circle 135px at var(--pointer-x, 50%) var(--pointer-y, 50%), #000 35%, rgba(0, 0, 0, .85) 65%, transparent 100%);
             transition: opacity .2s;
         }
 
@@ -226,11 +215,10 @@
             box-shadow: 0 0 28px rgba(56, 189, 248, .48);
         }
 
-        .img-container.is-lit .profile-image-glow,
-        .img-container.is-lit::after { opacity: 1; }
+        .img-container.is-lit .profile-image-glow { opacity: 1; }
 
         @media (prefers-reduced-motion: reduce) {
-            .img-container .profile-image-glow, .img-container::after { transition: none; }
+            .img-container .profile-image-glow { transition: none; }
         }
 
         .contact-widget {
