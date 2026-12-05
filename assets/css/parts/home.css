@@ -198,12 +198,14 @@
             object-position: top center;
         }
 
+        .img-container .profile-image-base { filter: grayscale(1); }
+
         .img-container .profile-image-glow {
             position: absolute;
             inset: 0;
             pointer-events: none;
             opacity: 0;
-            filter: brightness(1.4) contrast(1.06);
+            filter: grayscale(1) brightness(1.5) contrast(1.05);
             -webkit-mask-image: radial-gradient(circle 125px at var(--pointer-x, 50%) var(--pointer-y, 50%), #000 12%, rgba(0, 0, 0, .85) 42%, transparent 100%);
             mask-image: radial-gradient(circle 125px at var(--pointer-x, 50%) var(--pointer-y, 50%), #000 12%, rgba(0, 0, 0, .85) 42%, transparent 100%);
             transition: opacity .2s;
@@ -215,7 +217,7 @@
             inset: 0;
             pointer-events: none;
             opacity: 0;
-            background: radial-gradient(circle 125px at var(--pointer-x, 50%) var(--pointer-y, 50%), rgba(255, 255, 255, .16), rgba(56, 189, 248, .08) 55%, transparent 100%);
+            background: radial-gradient(circle 125px at var(--pointer-x, 50%) var(--pointer-y, 50%), rgba(255, 255, 255, .12), rgba(255, 255, 255, .04) 55%, transparent 100%);
             transition: opacity .2s;
         }
 
