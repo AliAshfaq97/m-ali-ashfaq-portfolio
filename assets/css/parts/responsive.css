@@ -95,21 +95,18 @@
             .theme-label { display: none; }
 
             #home {
-                padding-top: 250px;
+                padding-top: 150px;
             }
 
             .home-brand {
-                --s: 0.42px;
-                flex-direction: column;
-                align-items: center;
-                gap: 0;
+                white-space: normal;
+                text-align: center;
+                width: 92%;
+                font-size: clamp(48px, 13vw, 60px);
+                line-height: 1.05;
             }
 
-            .brand-pak {
-                margin-left: 0;
-            }
-
-            .brand-tech {
-                margin-top: calc(-6 * var(--s));
+            .brand-mobile-break {
+                display: block;
             }
         }

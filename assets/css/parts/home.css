@@ -4,47 +4,30 @@
             padding-top: 72px;
         }
         .home-brand {
-            /* --s = size of one drawing unit; scales the SVG lettering */
-            --s: clamp(0.34px, 0.042vw, 0.58px);
             position: absolute;
             top: 0;
             left: 50%;
             transform: translateX(-50%);
-            display: flex;
-            align-items: flex-start;
-            gap: calc(6 * var(--s));
+            white-space: nowrap;
+            font-family: 'Sacramento', cursive;
+            font-size: clamp(46px, 5.4vw, 80px);
+            font-weight: 400;
+            line-height: 1.25;
+            padding: 0 0.2em 0.1em;
+            background: linear-gradient(95deg, #e8faff, #53d4ff 32%, #b06bff 70%, #f4eaff);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            -webkit-text-fill-color: transparent;
+            /* the script is a hairline; a transparent stroke widens the clipped letters */
+            -webkit-text-stroke: 0.022em transparent;
             pointer-events: none;
             filter: drop-shadow(0 0 3px rgba(56, 189, 248, 0.9))
                     drop-shadow(0 0 14px rgba(168, 85, 247, 0.7));
         }
 
-        .brand-word {
-            display: block;
-            flex: none;
-            overflow: visible;
-        }
-
-        .brand-word .bg1 { stop-color: #e8faff; }
-        .brand-word .bg2 { stop-color: #53d4ff; }
-        .brand-word .bg3 { stop-color: #b06bff; }
-        .brand-word .bg4 { stop-color: #f4eaff; }
-
-        /* bright inner line that makes each stroke read as a neon tube */
-        .brand-core {
-            stroke: #ffffff;
-            opacity: 0.85;
-        }
-
-        .brand-pak {
-            width: calc(400 * var(--s));
-            height: calc(250 * var(--s));
-        }
-
-        /* nudged up so both words share one baseline */
-        .brand-tech {
-            width: calc(560 * var(--s));
-            height: calc(270 * var(--s));
-            margin-top: calc(-8 * var(--s));
+        .brand-mobile-break {
+            display: none;
         }
 
         .hero {
