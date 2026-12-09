@@ -31,9 +31,10 @@
     filter: drop-shadow(0 2px 8px rgba(79, 70, 229, 0.2));
 }
 
-:root[data-theme="light"] .brand-word {
-    background: linear-gradient(95deg, #075985, #2563eb 40%, #7e22ce 75%, #9333ea);
-}
+:root[data-theme="light"] .brand-word .bg1 { stop-color: #075985; }
+:root[data-theme="light"] .brand-word .bg2 { stop-color: #2563eb; }
+:root[data-theme="light"] .brand-word .bg3 { stop-color: #7e22ce; }
+:root[data-theme="light"] .brand-word .bg4 { stop-color: #9333ea; }
 
 :root[data-theme="light"] .hero-content h1 {
     background-image: linear-gradient(135deg, #17152e 40%, #0369a1);
