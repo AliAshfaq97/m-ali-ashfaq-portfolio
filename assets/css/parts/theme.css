@@ -35,6 +35,7 @@
 :root[data-theme="light"] .brand-word .bg2 { stop-color: #2563eb; }
 :root[data-theme="light"] .brand-word .bg3 { stop-color: #7e22ce; }
 :root[data-theme="light"] .brand-word .bg4 { stop-color: #9333ea; }
+:root[data-theme="light"] .brand-core { opacity: 0; }
 
 :root[data-theme="light"] .hero-content h1 {
     background-image: linear-gradient(135deg, #17152e 40%, #0369a1);
