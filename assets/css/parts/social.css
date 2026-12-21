@@ -1,0 +1,55 @@
+.social-panel {
+    border-top: 1px solid var(--card-border);
+    padding-top: 14px;
+}
+
+.contact-info-cards .social-panel {
+    background: var(--bg-card);
+    border: 1px solid var(--card-border);
+    border-radius: 16px;
+    padding: 18px 20px;
+}
+
+.social-heading {
+    color: var(--text-dim);
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.social-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.social-link {
+    width: 42px;
+    height: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--card-border);
+    border-radius: 12px;
+    background: var(--bg-input);
+    color: var(--accent-blue);
+    font-size: 19px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: border-color .2s, box-shadow .2s, transform .2s;
+}
+
+.social-link:not(:disabled):hover,
+.social-link:not(:disabled):focus-visible {
+    border-color: var(--accent-blue);
+    box-shadow: var(--glow-shadow);
+    transform: translateY(-2px);
+}
+
+.social-link:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.social-link svg { width: 20px; height: 20px; display: block; }
+.social-x { font-size: 21px; line-height: 1; }
