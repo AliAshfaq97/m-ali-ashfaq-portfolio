@@ -51,7 +51,7 @@
 
         // AI Chatbot Logic
         const chatPhone = '<span class="ai-phone-link" onclick="openPhoneModal(\'0339 0133297\', \'+923390133297\')">0339 0133297</span>';
-        const chatEmail = '<a href="https://mail.google.com/mail/?view=cm&fs=1&to=muhammadali99704@gmail.com" target="_blank" class="ai-gmail-link">Gmail Inbox</a>';
+        const chatEmail = '<a href="https://mail.google.com/mail/?view=cm&fs=1&to=pakbytetechnology@gmail.com" target="_blank" class="ai-gmail-link">Gmail Inbox</a>';
 
         function toggleAIChat() {
             const chatContainer = document.getElementById('aiChatContainer');
