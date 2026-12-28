@@ -4,14 +4,14 @@
     z-index: 0;
     overflow: hidden;
     pointer-events: none;
-    opacity: 0.78;
+    opacity: 0.94;
 }
 
 .code-stage::before {
     content: '';
     position: absolute;
     top: 54%;
-    left: 59%;
+    left: 60%;
     width: 440px;
     height: 380px;
     transform: translate(-50%, -50%);
@@ -19,16 +19,33 @@
     filter: blur(24px);
 }
 
+.code-stage::after {
+    content: '';
+    position: absolute;
+    top: 54%;
+    left: 60%;
+    width: 560px;
+    height: 410px;
+    transform: translate(-50%, -50%) rotate(-6deg);
+    background-image: linear-gradient(rgba(56, 189, 248, 0.1) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(168, 85, 247, 0.1) 1px, transparent 1px);
+    background-size: 32px 32px;
+    -webkit-mask-image: radial-gradient(ellipse, #000 12%, transparent 73%);
+    mask-image: radial-gradient(ellipse, #000 12%, transparent 73%);
+    animation: gridDrift 18s ease-in-out infinite alternate;
+}
+
 .code-editor {
     position: absolute;
     top: 54%;
-    left: 59%;
+    left: 60%;
     width: 280px;
     overflow: hidden;
     border: 1px solid rgba(56, 189, 248, 0.4);
     border-radius: 13px;
-    background: rgba(12, 10, 31, 0.82);
-    box-shadow: 0 0 22px rgba(56, 189, 248, 0.16), 0 0 60px rgba(168, 85, 247, 0.14);
+    background: linear-gradient(145deg, rgba(24, 19, 51, 0.96), rgba(10, 9, 29, 0.94));
+    box-shadow: 0 0 25px rgba(56, 189, 248, 0.24), 0 0 75px rgba(168, 85, 247, 0.17), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    z-index: 1;
     animation: editorFloat 8s ease-in-out infinite alternate;
 }
 
@@ -46,14 +63,17 @@
     font-size: 10px;
 }
 
-.code-editor-dots { color: #a855f7; letter-spacing: 2px; }
-.code-editor-status { margin-left: auto; color: #38bdf8; }
+.code-editor-dots { display: flex; gap: 5px; }
+.code-editor-dots i { width: 6px; height: 6px; border-radius: 50%; background: #fb7185; box-shadow: 0 0 6px currentColor; }
+.code-editor-dots i:nth-child(2) { background: #fbbf24; }
+.code-editor-dots i:nth-child(3) { background: #4ade80; }
+.code-editor-status { margin-left: auto; color: #4ade80; }
 
 .code-editor pre {
     margin: 0;
-    padding: 15px 13px 17px;
+    padding: 15px 13px;
     color: #cad5f2;
-    font: 10px/1.72 Consolas, 'Courier New', monospace;
+    font: 11px/1.72 Consolas, 'Courier New', monospace;
     white-space: pre;
 }
 
@@ -62,6 +82,19 @@
 .code-editor .token-cyan { color: #67e8f9; }
 .code-editor .token-blue { color: #60a5fa; }
 .code-caret { color: #38bdf8; animation: caretBlink 1s steps(1) infinite; }
+.code-typed { display: inline-block; width: 0; overflow: hidden; vertical-align: bottom; white-space: nowrap; animation: codeType 7s steps(28) infinite; }
+
+.code-editor-footer {
+    display: flex;
+    justify-content: space-between;
+    padding: 8px 12px;
+    border-top: 1px solid rgba(56, 189, 248, 0.19);
+    background: rgba(56, 189, 248, 0.05);
+    color: #85afd0;
+    font-size: 9px;
+}
+
+.code-build-status { color: #4ade80; text-shadow: 0 0 8px rgba(74, 222, 128, 0.5); }
 
 .code-editor::after {
     content: '';
@@ -87,6 +120,10 @@
 .code-symbol-left { left: 44%; top: 29%; }
 .code-symbol-right { left: 70%; top: 72%; color: #a855f7; animation-delay: -5s; }
 
+@keyframes gridDrift {
+    to { transform: translate(-49%, -52%) rotate(-4deg); opacity: 0.55; }
+}
+
 @keyframes editorFloat {
     from { transform: translate(-50%, -50%) rotate(-3deg) translateY(0); }
     to { transform: translate(-50%, -50%) rotate(-1deg) translateY(-12px); }
@@ -99,11 +136,17 @@
 
 @keyframes caretBlink { 50% { opacity: 0; } }
 
+@keyframes codeType {
+    0%, 12% { width: 0; }
+    45%, 80% { width: 185px; }
+    100% { width: 0; }
+}
+
 @keyframes symbolFloat {
     to { transform: translateY(-18px) rotate(8deg); opacity: 0.7; }
 }
 
-:root[data-theme="light"] .code-stage { opacity: 0.43; }
+:root[data-theme="light"] .code-stage { opacity: 0.48; }
 
 @media (max-width: 1050px) {
     .code-stage { display: none; }
@@ -111,5 +154,6 @@
 
 @media (prefers-reduced-motion: reduce) {
     .code-editor { animation: none; transform: translate(-50%, -50%) rotate(-2deg); }
-    .code-editor::after, .code-caret, .code-symbol { animation: none; }
+    .code-editor::after, .code-caret, .code-symbol, .code-stage::after, .code-typed { animation: none; }
+    .code-typed { width: 185px; }
 }
