@@ -23,6 +23,14 @@
     opacity: 0.5;
 }
 
+:root[data-theme="light"] .code-texture {
+    color: #493b75;
+}
+
+:root[data-theme="light"] .code-texture pre {
+    opacity: 0.18;
+}
+
 :root[data-theme="light"] #particles {
     opacity: 0.28;
 }

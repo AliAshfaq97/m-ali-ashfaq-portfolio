@@ -9,11 +9,37 @@
     <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Sacramento&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-    <link rel="stylesheet" href="assets/css/style.css?v=24">
+    <link rel="stylesheet" href="assets/css/style.css?v=25">
 </head>
 <body>
     <canvas id="particles" aria-hidden="true"></canvas>
     <div class="background-glow" aria-hidden="true"></div>
+    <div class="code-texture" aria-hidden="true">
+        <pre class="code-top-left">108  type Dev = {
+109    name: string;
+110    skills: string[];
+111    build(): Promise&lt;void&gt;;
+112  };</pre>
+        <pre class="code-top-right">276  :root {
+277    --accent: #66e3ff;
+278    --violet: #b58cff;
+279    --ink: #100d20;
+280  }</pre>
+        <pre class="code-mid-left">184  const compose = &lt;T, U&gt;(
+185    fn: (value: T) =&gt; U,
+186    ...steps: Array&lt;(value: U) =&gt; U&gt;
+187  ) =&gt; steps.reduce((value, step) =&gt; step(value), fn);</pre>
+        <pre class="code-mid-right">322  export async function getProjects() {
+323    const response = await fetch('/api/projects');
+324    return response.json() as Promise&lt;Project[]&gt;;
+325  }</pre>
+        <pre class="code-low-right">402  .gradient-bg {
+403    background: radial-gradient(
+404      120% 80% at 100% 100%,
+405      #1b1230 0%, #100d20 60%
+406    );
+407  }</pre>
+    </div>
 
     <!-- Header / Navbar -->
     <header>

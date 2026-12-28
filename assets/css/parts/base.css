@@ -34,7 +34,8 @@
         }
 
         #particles,
-        .background-glow {
+        .background-glow,
+        .code-texture {
             position: fixed;
             inset: 0;
             width: 100%;
@@ -44,15 +45,51 @@
         }
 
         #particles {
-            opacity: 0.55;
+            opacity: 0.48;
+            -webkit-mask-image: radial-gradient(ellipse 70% 75% at center, transparent 32%, #000 100%);
+            mask-image: radial-gradient(ellipse 70% 75% at center, transparent 32%, #000 100%);
         }
 
         .background-glow {
-            background-image: radial-gradient(ellipse at 85% 75%, rgba(99, 102, 241, 0.16), transparent 55%),
-                              radial-gradient(ellipse at 10% 10%, rgba(168, 85, 247, 0.14), transparent 48%),
-                              url('../../images/network.svg');
-            background-size: auto, auto, cover;
-            background-position: center, center, center top;
+            background: radial-gradient(ellipse 43% 60% at -8% -5%, rgba(101, 34, 139, 0.25), transparent 100%),
+                        radial-gradient(ellipse 40% 60% at 105% 105%, rgba(117, 31, 145, 0.29), transparent 100%),
+                        radial-gradient(ellipse 60% 70% at 52% 42%, rgba(14, 8, 43, 0.58), transparent 100%);
+        }
+
+        .background-glow::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url('../../images/network.svg') center top / cover no-repeat;
+            opacity: 0.65;
+            -webkit-mask-image: radial-gradient(ellipse 72% 76% at center, transparent 33%, #000 100%);
+            mask-image: radial-gradient(ellipse 72% 76% at center, transparent 33%, #000 100%);
+        }
+
+        .code-texture {
+            overflow: hidden;
+            color: #9777c4;
+            font: 8px/1.8 Consolas, 'Courier New', monospace;
+            letter-spacing: 0.2px;
+        }
+
+        .code-texture pre {
+            position: absolute;
+            margin: 0;
+            font: inherit;
+            white-space: pre;
+            opacity: 0.22;
+        }
+
+        .code-texture pre::first-line { color: #57c9f5; }
+        .code-texture .code-top-left { top: 11%; left: 4.5%; }
+        .code-texture .code-top-right { top: 9%; right: 3%; }
+        .code-texture .code-mid-left { top: 63%; left: 2%; }
+        .code-texture .code-mid-right { top: 41%; right: 2%; }
+        .code-texture .code-low-right { bottom: 8%; right: 3%; }
+
+        @media (max-width: 700px) {
+            .code-texture { display: none; }
         }
 
         main,
