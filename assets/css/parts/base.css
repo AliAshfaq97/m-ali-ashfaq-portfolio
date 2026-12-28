@@ -35,7 +35,6 @@
 
         #particles,
         .background-glow,
-        .center-energy,
         .code-texture {
             position: fixed;
             inset: 0;
@@ -67,78 +66,6 @@
             mask-image: radial-gradient(ellipse 72% 76% at center, transparent 33%, #000 100%);
             animation: networkDrift 18s ease-in-out infinite alternate;
         }
-
-        .center-energy {
-            overflow: hidden;
-            opacity: 0.85;
-        }
-
-        .center-energy .energy-orbit {
-            position: absolute;
-            top: 55%;
-            left: 52%;
-            width: clamp(330px, 42vw, 620px);
-            aspect-ratio: 1;
-            border-radius: 50%;
-        }
-
-        .energy-halo {
-            background: radial-gradient(circle, rgba(56, 189, 248, 0.1) 0, rgba(168, 85, 247, 0.09) 30%, transparent 67%);
-            filter: blur(15px);
-            animation: energyPulse 7s ease-in-out infinite alternate;
-        }
-
-        .center-energy .energy-core {
-            width: clamp(120px, 14vw, 190px);
-            background: radial-gradient(circle, rgba(56, 189, 248, 0.22), rgba(168, 85, 247, 0.08) 36%, transparent 70%),
-                        conic-gradient(from 20deg, rgba(56, 189, 248, 0.2), transparent 25%, rgba(168, 85, 247, 0.28) 50%, transparent 75%, rgba(56, 189, 248, 0.2));
-            clip-path: polygon(50% 0, 93% 25%, 93% 75%, 50% 100%, 7% 75%, 7% 25%);
-            animation: energyPulse 6s ease-in-out infinite alternate;
-        }
-
-        .energy-core::after {
-            content: '';
-            position: absolute;
-            inset: 43%;
-            border-radius: 50%;
-            background: #65d8ff;
-            box-shadow: 0 0 14px #38bdf8, 0 0 35px #a855f7;
-        }
-
-        .energy-ring {
-            background: conic-gradient(from 25deg, transparent 0deg 32deg, rgba(56, 189, 248, 0.8) 40deg 53deg, transparent 65deg 138deg, rgba(168, 85, 247, 0.72) 152deg 174deg, transparent 185deg 252deg, rgba(56, 189, 248, 0.45) 265deg 285deg, transparent 300deg 360deg);
-            -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1px));
-            mask: radial-gradient(farthest-side, transparent calc(100% - 2px), #000 calc(100% - 1px));
-            filter: drop-shadow(0 0 7px rgba(56, 189, 248, 0.7));
-        }
-
-        .energy-ring-outer { animation: energySpin 28s linear infinite; }
-
-        .center-energy .energy-ring-inner {
-            width: clamp(230px, 30vw, 440px);
-            animation: energySpinReverse 19s linear infinite;
-        }
-
-        .center-energy .energy-dots {
-            width: clamp(285px, 36vw, 530px);
-            border: 1px dashed rgba(168, 85, 247, 0.19);
-            box-shadow: 0 0 30px rgba(168, 85, 247, 0.06), inset 0 0 30px rgba(56, 189, 248, 0.04);
-            animation: energySpin 40s linear infinite;
-        }
-
-        .energy-dots::before,
-        .energy-dots::after {
-            content: '';
-            position: absolute;
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background: #38bdf8;
-            box-shadow: 0 0 8px #38bdf8, 0 0 20px #38bdf8;
-        }
-
-        .energy-dots::before { top: 13%; left: 16%; }
-        .energy-dots::after { right: 11%; bottom: 17%; background: #a855f7; box-shadow: 0 0 8px #a855f7, 0 0 20px #a855f7; }
 
         .code-texture {
             overflow: hidden;
@@ -173,30 +100,13 @@
             to { transform: translateY(-10px); filter: brightness(1.7); }
         }
 
-        @keyframes energySpin {
-            from { transform: translate(-50%, -50%) rotate(0deg); }
-            to { transform: translate(-50%, -50%) rotate(360deg); }
-        }
-
-        @keyframes energySpinReverse {
-            from { transform: translate(-50%, -50%) rotate(360deg); }
-            to { transform: translate(-50%, -50%) rotate(0deg); }
-        }
-
-        @keyframes energyPulse {
-            from { transform: translate(-50%, -50%) scale(0.9); opacity: 0.55; }
-            to { transform: translate(-50%, -50%) scale(1.15); opacity: 1; }
-        }
-
         @media (prefers-reduced-motion: reduce) {
             .background-glow::before,
-            .code-texture pre,
-            .center-energy .energy-orbit { animation: none; transform: translate(-50%, -50%); }
+            .code-texture pre { animation: none; }
         }
 
         @media (max-width: 700px) {
             .code-texture { display: none; }
-            .center-energy { display: none; }
         }
 
         main,

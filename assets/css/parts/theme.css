@@ -23,10 +23,6 @@
     opacity: 0.5;
 }
 
-:root[data-theme="light"] .center-energy {
-    opacity: 0.3;
-}
-
 :root[data-theme="light"] .code-texture {
     color: #493b75;
 }

@@ -9,17 +9,25 @@
     <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Sacramento&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-    <link rel="stylesheet" href="assets/css/style.css?v=27">
+    <link rel="stylesheet" href="assets/css/style.css?v=28">
 </head>
 <body>
     <canvas id="particles" aria-hidden="true"></canvas>
     <div class="background-glow" aria-hidden="true"></div>
-    <div class="center-energy" aria-hidden="true">
-        <span class="energy-orbit energy-halo"></span>
-        <span class="energy-orbit energy-core"></span>
-        <span class="energy-orbit energy-ring energy-ring-outer"></span>
-        <span class="energy-orbit energy-ring energy-ring-inner"></span>
-        <span class="energy-orbit energy-dots"></span>
+    <div class="code-stage" aria-hidden="true">
+        <div class="code-editor">
+            <div class="code-editor-bar"><span class="code-editor-dots">● ● ●</span><span>pakbyte.ts</span><span class="code-editor-status">● live</span></div>
+            <pre><span class="line-number">01</span> <span class="token-purple">const</span> studio = {
+<span class="line-number">02</span>   name: <span class="token-cyan">'Pak Byte'</span>,
+<span class="line-number">03</span>   craft: [<span class="token-cyan">'web'</span>, <span class="token-cyan">'apps'</span>],
+<span class="line-number">04</span> };
+<span class="line-number">05</span>
+<span class="line-number">06</span> <span class="token-purple">async function</span> <span class="token-blue">build</span>() {
+<span class="line-number">07</span>   <span class="token-purple">return await</span> <span class="token-blue">launch</span>(studio);
+<span class="line-number">08</span> }<span class="code-caret">▋</span></pre>
+        </div>
+        <span class="code-symbol code-symbol-left">&lt;/&gt;</span>
+        <span class="code-symbol code-symbol-right">{ }</span>
     </div>
     <div class="code-texture" aria-hidden="true">
         <pre class="code-top-left">108  type Dev = {
