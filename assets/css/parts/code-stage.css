@@ -57,6 +57,41 @@
     animation: codeMarkFloat 8s ease-in-out infinite alternate;
 }
 
+.code-brace {
+    position: absolute;
+    top: 50%;
+    color: #38bdf8;
+    font: 400 76px/1 Consolas, 'Courier New', monospace;
+    text-shadow: 0 0 12px currentColor, 0 0 30px rgba(56, 189, 248, 0.35);
+    animation: braceFloat 7s ease-in-out infinite alternate;
+}
+
+.code-brace-left { left: 8%; }
+.code-brace-right { right: 18%; color: #a855f7; animation-delay: -3.5s; }
+
+.code-brace::before {
+    content: '';
+    position: absolute;
+    top: -24px;
+    left: 50%;
+    width: 1px;
+    height: 32px;
+    background: linear-gradient(transparent, currentColor);
+    opacity: 0.65;
+}
+
+.code-brace::after {
+    content: '0101';
+    position: absolute;
+    top: 72px;
+    left: 48%;
+    color: currentColor;
+    font: 9px/1 Consolas, 'Courier New', monospace;
+    letter-spacing: 4px;
+    writing-mode: vertical-rl;
+    opacity: 0.42;
+}
+
 .code-line {
     position: absolute;
     display: block;
@@ -101,6 +136,11 @@
     to { transform: translate(12px, -10px); opacity: 0.7; }
 }
 
+@keyframes braceFloat {
+    from { transform: translateY(-45%) rotate(-4deg); opacity: 0.3; }
+    to { transform: translateY(-58%) rotate(3deg); opacity: 0.68; }
+}
+
 @keyframes codeCaret { 50% { opacity: 0; } }
 
 :root[data-theme="light"] .code-stage { opacity: 0.4; }
@@ -110,7 +150,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .code-cluster::before, .code-mark, .code-line, .code-line-bottom i { animation: none; }
+    .code-cluster::before, .code-mark, .code-line, .code-brace, .code-line-bottom i { animation: none; }
     .code-mark { transform: translate(-50%, -50%); }
+    .code-brace { transform: translateY(-50%); opacity: 0.55; }
     .code-line { opacity: 0.7; }
 }
