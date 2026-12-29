@@ -1,7 +1,12 @@
 (() => {
     const root = document.documentElement;
     const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (calm) return;
+    const desktop = matchMedia('(min-width: 901px)');
+    if (calm || !desktop.matches) {
+        clearTimeout(window.__introBoot);
+        root.classList.remove('intro-lock', 'intro-active');
+        return;
+    }
     const home = document.getElementById('home');
     const cluster = document.querySelector('.code-cluster');
     const controls = document.getElementById('introControls');
@@ -181,6 +186,7 @@
         }, true);
         addEventListener('hashchange', () => { const id = location.hash.slice(1); if (!document.getElementById(id)) return; if (!free) finish(); if (typeof switchTab === 'function') switchTab(id); });
         skip.addEventListener('click', finish);
+        desktop.addEventListener('change', event => { if (!event.matches) finish(); });
         addEventListener('error', finish);
         addEventListener('unhandledrejection', finish);
 
