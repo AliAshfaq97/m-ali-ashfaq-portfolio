@@ -5,11 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Muhammad Ali Ashfaq | Projects</title>
     <script src="assets/js/theme.js"></script>
+    <script>if (!matchMedia('(prefers-reduced-motion: reduce)').matches && !location.hash) { document.documentElement.classList.add('intro-lock'); window.__introBoot = setTimeout(() => document.documentElement.classList.remove('intro-lock', 'intro-active'), 15000); }</script>
     <!-- Google Fonts & Font Awesome Icons -->
     <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Sacramento&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
-    <link rel="stylesheet" href="assets/css/style.css?v=31">
+    <link rel="stylesheet" href="assets/css/style.css?v=33">
 </head>
 <body>
     <canvas id="particles" aria-hidden="true"></canvas>
@@ -51,6 +52,12 @@
 406    );
 407  }</pre>
     </div>
+    <div class="intro-controls" id="introControls" hidden>
+        <button type="button" id="introSkip">Skip intro</button>
+        <span id="introHint">Scroll to build the site</span>
+        <span id="introProgress" aria-hidden="true"></span>
+    </div>
+    <canvas id="introFx" aria-hidden="true"></canvas>
 
     <!-- Header / Navbar -->
     <header>
@@ -193,5 +200,6 @@
     <script src="assets/js/script.js?v=3"></script>
     <script src="assets/js/particles.js"></script>
     <script src="assets/js/image-glow.js?v=4"></script>
+    <script src="assets/js/intro.js?v=2"></script>
 </body>
 </html>
